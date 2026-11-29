@@ -1,0 +1,10 @@
+streamlit
+ultralytics
+easyocr
+opencv-python-headless
+pillow
+numpy
+torch
+torchvision
+streamlit-webrtc
+av

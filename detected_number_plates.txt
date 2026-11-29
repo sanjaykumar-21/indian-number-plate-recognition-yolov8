@@ -1,0 +1,17 @@
+1 | 2026-11-29 13:15:53 | TS 08 FH 3514 | Telangana | Medchal-Malkajgiri
+1 | 2026-11-29 13:18:15 | TS 08 FH 3514 | Telangana | Medchal-Malkajgiri
+1 | 2026-11-29 13:21:39 | TS 08 FH 3514 | Telangana | Medchal-Malkajgiri
+2 | 2026-11-29 13:22:31 | TS 08 FH 3514 | Telangana | Medchal-Malkajgiri
+3 | 2026-11-29 13:22:42 | TS 08 FH 3514 | Telangana | Medchal-Malkajgiri
+4 | 2026-11-29 13:22:44 | TS 08 FH 3514 | Telangana | Medchal-Malkajgiri
+5 | 2026-11-29 13:22:55 | HP 04 Z 5434 | Himachal Pradesh | Dharamsala (autorikshaws)
+6 | 2026-11-29 13:23:34 | MP 04 Z 5474 | Madhya Pradesh | Bhopal
+7 | 2026-11-29 13:24:13 | MP 13 ZU 2058 | Madhya Pradesh | Ujjain
+8 | 2026-11-29 13:24:48 | MP 13 ZO 2050 | Madhya Pradesh | Ujjain
+9 | 2026-11-29 13:25:33 | HP 04 ZO 5434 | Himachal Pradesh | Dharamsala (autorikshaws)
+10 | 2026-11-29 13:25:36 | MP 04 Z 5484 | Madhya Pradesh | Bhopal
+11 | 2026-11-29 13:26:27 | HP 04 ZJ 5424 | Himachal Pradesh | Dharamsala (autorikshaws)
+12 | 2026-11-29 13:27:44 | MP 04 UE 4735 | Madhya Pradesh | Bhopal
+13 | 2026-11-29 13:28:00 | HP 01 ZK 6184 | Himachal Pradesh | Shimla Urban (tourist buses & taxis)
+14 | 2026-11-29 13:28:55 | MP 04 ZJ 5434 | Madhya Pradesh | Bhopal
+15 | 2026-11-29 13:29:27 | MP 04 OP 7212 | Madhya Pradesh | Bhopal

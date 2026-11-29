@@ -1,0 +1,1151 @@
+RegNo,StateCode,Place,State
+AN01,AN,"Port Blair, Andaman District",Andaman & Nicobar Islands
+AN02,AN,"Car Nicobar, Nicobar District",Andaman & Nicobar Islands
+AP01,AP,Adilabad / Mancherial / Nirmal,Andhra Pradesh
+AP02,AP,Anantapur / Hindupur,Andhra Pradesh
+AP03,AP,Chittoor / Tirupati / Madanapalle / Rajampet,Andhra Pradesh
+AP04,AP,Kadapa / Proddatur,Andhra Pradesh
+AP05,AP,Kakinada / Amalapuram / Rajahmundry,Andhra Pradesh
+AP06,AP,Kakinada,Andhra Pradesh
+AP07,AP,Guntur / Piduguralla / Narasaraopet / Repalle,Andhra Pradesh
+AP08,AP,Guntur,Andhra Pradesh
+AP09,AP,"Khairtabad, Hyderabad District",Andhra Pradesh
+AP10,AP,"Secunderabad, Hyderabad District",Andhra Pradesh
+AP11,AP,"Malakpet, Hyderabad District",Andhra Pradesh
+AP12,AP,"Bahadurpura, Hyderabad District",Andhra Pradesh
+AP13,AP,"Mehdipatnam, Hyderabad District",Andhra Pradesh
+AP14,AP,Karimnagar,Andhra Pradesh
+AP15,AP,Karimnagar / Jagtial / Peddapalli,Andhra Pradesh
+AP16,AP,Bejawada / Gudivada / Machilipatnam / Nandigama,Andhra Pradesh
+AP17,AP,Bejawada / Gudivada / Machilipatnam / Nandigama,Andhra Pradesh
+AP18,AP,Nuzvid,Andhra Pradesh
+AP19,AP,Nuzvid,Andhra Pradesh
+AP20,AP,Khammam / Kothagudem / Sathupally / Yellandu,Andhra Pradesh
+AP21,AP,Kurnool / Adoni / Nandyal,Andhra Pradesh
+AP22,AP,Mahaboobnagar / Pebbair / Gadwal,Andhra Pradesh
+AP23,AP,Medak / Siddipet / Sangareddy (RC puram),Andhra Pradesh
+AP24,AP,Nalgonda / Bhongir / Suryapet,Andhra Pradesh
+AP25,AP,Nizamabad / Kamareddy,Andhra Pradesh
+AP26,AP,Nellore / Kavali / Gudur / Sullurpeta,Andhra Pradesh
+AP27,AP,Ongole / Chirala / Markapur / Prakasam,Andhra Pradesh
+AP28,AP,Rangareddy,Andhra Pradesh
+AP29,AP,Rangareddy,Andhra Pradesh
+AP30,AP,Srikakulam /Tekkali /Palasa/Sompeta/Ichchapuram/Kaviti,Andhra Pradesh
+AP31,AP,Visakhapatnam / Gajuwaka / Anakapalli,Andhra Pradesh
+AP32,AP,Visakhapatnam,Andhra Pradesh
+AP33,AP,Gajuwaka,Andhra Pradesh
+AP34,AP,Gajuwaka,Andhra Pradesh
+AP35,AP,Vizianagaram,Andhra Pradesh
+AP36,AP,Warangal / Jangaon / Mahabubabad,Andhra Pradesh
+AP37,AP,Eluru / Jangareddygudem / Kovvur / Tadepalligudem / Tanuku / Bhimavaram / Palakollu / Chintalapudi,Andhra Pradesh
+AR01,AR,Itanagar,Arunachal Pradesh
+AR02,AR,Itanagar (commercial vehicles of state transport),Arunachal Pradesh
+AR03,AR,Tawang,Arunachal Pradesh
+AR04,AR,Bomdila,Arunachal Pradesh
+AR05,AR,Seppa,Arunachal Pradesh
+AR06,AR,Ziro,Arunachal Pradesh
+AR07,AR,Daporijo,Arunachal Pradesh
+AR08,AR,Along,Arunachal Pradesh
+AR09,AR,Pasighat,Arunachal Pradesh
+AR10,AR,Anini,Arunachal Pradesh
+AR11,AR,Tezu,Arunachal Pradesh
+AR12,AR,Changlang,Arunachal Pradesh
+AR13,AR,Khonsa,Arunachal Pradesh
+AR14,AR,Yingkiong,Arunachal Pradesh
+AS01,AS,"Guwahati, Kamrup",Assam
+AS02,AS,Nagaon,Assam
+AS03,AS,Jorhat,Assam
+AS04,AS,Sibsagar,Assam
+AS05,AS,Golaghat,Assam
+AS06,AS,Dibrugarh,Assam
+AS07,AS,Lakhimpur district,Assam
+AS08,AS,Dima Hasao,Assam
+AS09,AS,Karbi Anglong,Assam
+AS10,AS,Karimganj,Assam
+AS11,AS,Cachar,Assam
+AS12,AS,Sonitpur,Assam
+AS13,AS,Darrang,Assam
+AS14,AS,Nalbari,Assam
+AS15,AS,Barpeta,Assam
+AS16,AS,Kokrajhar,Assam
+AS17,AS,Dhubri,Assam
+AS18,AS,Goalpara,Assam
+AS19,AS,Bongaigaon,Assam
+AS20,AS,Assam State Transport Corporation (ASTC),Assam
+AS21,AS,Marigaon,Assam
+AS22,AS,Dhemaji,Assam
+AS23,AS,Tinsukia,Assam
+AS24,AS,Hailakandi,Assam
+AS25,AS,Guwahati no longer used,Assam
+AS27,AS,Udalguri,Assam
+AS30,AS,Assam Police vehicles,Assam
+AS31,AS,Assam Police,Assam
+BR01,BR,Patna,Bihar
+BR02,BR,Gaya,Bihar
+BR03,BR,Bhojpur,Bihar
+BR04,BR,Chapra,Bihar
+BR05,BR,Motihari,Bihar
+BR06,BR,Muzaffarpur,Bihar
+BR07,BR,Darbhanga,Bihar
+BR08,BR,Munger,Bihar
+BR09,BR,Begusarai,Bihar
+BR10,BR,Bhagalpur,Bihar
+BR11,BR,Purnea,Bihar
+BR18,BR,Chaibasa,Bihar
+BR19,BR,Saharsa,Bihar
+BR20,BR,(not allotted after Jharkhand Division),Bihar
+BR21,BR,Nalanda,Bihar
+BR22,BR,Bettiah,Bihar
+BR23,BR,Giridih,Bihar
+BR24,BR,Dehri,Bihar
+BR25,BR,Jehanabad,Bihar
+BR26,BR,Aurangabad,Bihar
+BR27,BR,Nawada,Bihar
+BR28,BR,Gopalganj,Bihar
+BR29,BR,Siwan,Bihar
+BR30,BR,Sitamarhi,Bihar
+BR31,BR,Vaishali district,Bihar
+BR32,BR,Madhubani,Bihar
+BR33,BR,Samastipur,Bihar
+BR34,BR,Khagaria,Bihar
+BR35,BR,(not allotted after Jharkhand Division),Bihar
+BR36,BR,(not allotted after Jharkhand Division),Bihar
+BR37,BR,Kishanganj,Bihar
+BR38,BR,Araria,Bihar
+BR39,BR,Katihar,Bihar
+BR40,BR,(not allotted after Jharkhand Division),Bihar
+BR41,BR,(not allotted after Jharkhand Division),Bihar
+BR42,BR,(not allotted after Jharkhand Division),Bihar
+BR43,BR,Madhepura,Bihar
+BR44,BR,Buxar,Bihar
+BR45,BR,Bhabua,Bihar
+BR46,BR,Jamui,Bihar
+BR47,BR,Koderma,Bihar
+BR50,BR,Supaul,Bihar
+BR51,BR,Banka,Bihar
+BR52,BR,Sheikhpura,Bihar
+BR53,BR,Lakhisarai,Bihar
+BR54,BR,(not allotted),Bihar
+BR55,BR,(not allotted),Bihar
+BR56,BR,Arwal,Bihar
+CG01,CG,Governor of Chattisgarh,Chhattisgarh
+CG02,CG,Government of Chattisgarh,Chhattisgarh
+CG03,CG,Chattisgarh Police,Chhattisgarh
+CG04,CG,Raipur,Chhattisgarh
+CG05,CG,Dhamtari,Chhattisgarh
+CG06,CG,Mahasamund,Chhattisgarh
+CG07,CG,Durg,Chhattisgarh
+CG08,CG,Rajnandgaon,Chhattisgarh
+CG09,CG,Kawardha,Chhattisgarh
+CG10,CG,Bilaspur,Chhattisgarh
+CG11,CG,JanjgirChampa,Chhattisgarh
+CG12,CG,Korba,Chhattisgarh
+CG13,CG,Raigarh,Chhattisgarh
+CG14,CG,Jashpur,Chhattisgarh
+CG15,CG,Ambikapur,Chhattisgarh
+CG16,CG,Baikunthpur,Chhattisgarh
+CG17,CG,Jagdalpur,Chhattisgarh
+CG18,CG,Dantewada,Chhattisgarh
+CG19,CG,Kanker,Chhattisgarh
+CG20,CG,Bijapur,Chhattisgarh
+CH01,CH,Chandigarh,Chandigarh
+CH02,CH,Chandigarh Commercial Vehicles,Chandigarh
+CH03,CH,Chandigarh,Chandigarh
+CH04,CH,Chandigarh,Chandigarh
+DD02,DD,Diu,Daman and Diu
+DD03,DD,Daman,Daman and Diu
+DL01,DL,Delhi North: Mall Road,Delhi
+DL02,DL,New Delhi: Tilak Marg,Delhi
+DL03,DL,South Delhi South: Sheikh Sarai,Delhi
+DL04,DL,West Delhi West 1: West Janakpuri,Delhi
+DL05,DL,North East Delhi: Loni Road,Delhi
+DL06,DL,Central Delhi Central: Sarai Kale Khan,Delhi
+DL07,DL,East Delhi East 1: Mayur Vihar,Delhi
+DL08,DL,North West Delhi 1: Wazir Pur,Delhi
+DL09,DL,South West Delhi South West 1: Janakpuri / Palam,Delhi
+DL10,DL,West DelhiII: Raja Garden,Delhi
+DL11,DL,North West Delhi North West Zone II: Rohini,Delhi
+DL12,DL,South West Delhi South West II: Vasant Vihar,Delhi
+DL13,DL,East Delhi II: Surajmal Vihar / Shahdara,Delhi
+DL14,DL,"Sonipat due to the NCR, effectively situated in Haryana",Delhi
+DL15,DL,"Gurgaon due to the NCR, effectively situated in Haryana",Delhi
+DL16,DL,"Faridabad due to the NCR, effectively situated in Haryana",Delhi
+DL17,DL,"Noida due to the NCR, effectively situated in Uttar Pradesh",Delhi
+DL18,DL,"Ghaziabad due to the NCR, effectively situated in Uttar Pradesh",Delhi
+DN09,DN,Silvassa,Dadra & Nagar Haveli
+GA01,GA,Panaji,Goa
+GA02,GA,Margao,Goa
+GA03,GA,Mapusa,Goa
+GA04,GA,Bicholim,Goa
+GA05,GA,Ponda,Goa
+GA06,GA,Vasco da Gama,Goa
+GA07,GA,Panaji,Goa
+GA08,GA,Margao,Goa
+GA09,GA,Quepem,Goa
+GA10,GA,Canacona,Goa
+GA11,GA,Pernem,Goa
+GJ01,GJ,Ahmedabad,Gujarat
+GJ02,GJ,Mehsana,Gujarat
+GJ03,GJ,Rajkot,Gujarat
+GJ04,GJ,Bhavnagar,Gujarat
+GJ05,GJ,Surat,Gujarat
+GJ06,GJ,Vadodara,Gujarat
+GJ07,GJ,Kheda,Gujarat
+GJ08,GJ,Palanpur,Gujarat
+GJ09,GJ,Sabarkantha,Gujarat
+GJ10,GJ,Jamnagar,Gujarat
+GJ11,GJ,Junagadh,Gujarat
+GJ12,GJ,Kutch,Gujarat
+GJ13,GJ,Surendranagar,Gujarat
+GJ14,GJ,Amreli,Gujarat
+GJ15,GJ,Valsad,Gujarat
+GJ16,GJ,Bharuch,Gujarat
+GJ17,GJ,Panchmahal (Godhara),Gujarat
+GJ18,GJ,Gandhinagar,Gujarat
+GJ19,GJ,Bardoli,Gujarat
+GJ20,GJ,Dahod,Gujarat
+GJ21,GJ,Navsari,Gujarat
+GJ22,GJ,Narmada,Gujarat
+GJ23,GJ,Anand,Gujarat
+GJ24,GJ,Patan,Gujarat
+GJ25,GJ,Porbandar,Gujarat
+GJ26,GJ,Vyara,Gujarat
+GJ27,GJ,East Ahmedabad,Gujarat
+GJ28,GJ,West Surat,Gujarat
+GJ29,GJ,Vadodara rural,Gujarat
+GJ30,GJ,East Rajkot,Gujarat
+HP01,HP,Shimla Urban (tourist buses & taxis),Himachal Pradesh
+HP02,HP,Shimla Urban (tourist buses & taxis),Himachal Pradesh
+HP03,HP,Shimla Urban,Himachal Pradesh
+HP04,HP,Dharamsala (autorikshaws),Himachal Pradesh
+HP05,HP,Mandi (autorikshaws),Himachal Pradesh
+HP06,HP,Rampur Bushar,Himachal Pradesh
+HP07,HP,Shimla,Himachal Pradesh
+HP08,HP,Chaupal,Himachal Pradesh
+HP09,HP,Theog,Himachal Pradesh
+HP10,HP,Rohru,Himachal Pradesh
+HP11,HP,Arki,Himachal Pradesh
+HP12,HP,Nalagarh,Himachal Pradesh
+HP13,HP,Kandaghat,Himachal Pradesh
+HP14,HP,Solan,Himachal Pradesh
+HP15,HP,Parwanoo,Himachal Pradesh
+HP16,HP,Rajgarh,Himachal Pradesh
+HP17,HP,Paonta Sahib,Himachal Pradesh
+HP18,HP,Nahan,Himachal Pradesh
+HP19,HP,Amb,Himachal Pradesh
+HP20,HP,Una,Himachal Pradesh
+HP21,HP,Barsar,Himachal Pradesh
+HP22,HP,Hamirpur,Himachal Pradesh
+HP23,HP,Ghumarwin,Himachal Pradesh
+HP24,HP,Bilaspur,Himachal Pradesh
+HP25,HP,Kalpa,Himachal Pradesh
+HP26,HP,Nichar (Bhaba Nagar),Himachal Pradesh
+HP27,HP,Pooh,Himachal Pradesh
+HP28,HP,Sarkaghat,Himachal Pradesh
+HP29,HP,Jogindernagar,Himachal Pradesh
+HP30,HP,Karsog,Himachal Pradesh
+HP31,HP,Sundernagar,Himachal Pradesh
+HP32,HP,Mandi,Himachal Pradesh
+HP33,HP,Mandi,Himachal Pradesh
+HP34,HP,Kullu,Himachal Pradesh
+HP35,HP,Anni,Himachal Pradesh
+HP36,HP,Dehra,Himachal Pradesh
+HP37,HP,Palampur,Himachal Pradesh
+HP38,HP,Nurpur,Himachal Pradesh
+HP39,HP,Dharamshala,Himachal Pradesh
+HP40,HP,Kangra,Himachal Pradesh
+HP41,HP,Kaza,Himachal Pradesh
+HP42,HP,Keylong,Himachal Pradesh
+HP43,HP,Udaipur,Himachal Pradesh
+HP44,HP,Churah,Himachal Pradesh
+HP45,HP,Pangi,Himachal Pradesh
+HP46,HP,Bharmour,Himachal Pradesh
+HP47,HP,Dalhousie,Himachal Pradesh
+HP48,HP,Chamba,Himachal Pradesh
+HP49,HP,Banjar,Himachal Pradesh
+HP50,HP,Shimla (autorikshaws),Himachal Pradesh
+HP51,HP,Shimla (rural),Himachal Pradesh
+HP52,HP,Shimla (rural),Himachal Pradesh
+HP53,HP,Baijnath,Himachal Pradesh
+HP54,HP,Jawali,Himachal Pradesh
+HP55,HP,Nadaun / Hamirpur,Himachal Pradesh
+HP56,HP,Jaisinghpur,Himachal Pradesh
+HP57,HP,Chowari,Himachal Pradesh
+HP58,HP,Manali,Himachal Pradesh
+HP62,HP,DodraKwar,Himachal Pradesh
+HP63,HP,Shimla,Himachal Pradesh
+HP64,HP,Solan,Himachal Pradesh
+HP65,HP,Mandi,Himachal Pradesh
+HP66,HP,Kullu,Himachal Pradesh
+HP67,HP,Hamirpur,Himachal Pradesh
+HP68,HP,Kangra,Himachal Pradesh
+HP69,HP,Bilaspur,Himachal Pradesh
+HP71,HP,Nahan,Himachal Pradesh
+HP72,HP,Una,Himachal Pradesh
+HP73,HP,Chamba,Himachal Pradesh
+HP74,HP,Bhoranj,Himachal Pradesh
+HP76,HP,Paddhar,Himachal Pradesh
+HR01,HR,"Ambala (HR 01 GA for trucks; HR 01 PA, PB, PC so on for tourist buses; see also HR37)",Haryana
+HR02,HR,Yamuna Nagar,Haryana
+HR03,HR,Panchkula,Haryana
+HR04,HR,Naraingarh,Haryana
+HR05,HR,Karnal,Haryana
+HR06,HR,Panipat,Haryana
+HR07,HR,Kuru,Haryana
+HR08,HR,Kaithal,Haryana
+HR09,HR,Guhla,Haryana
+HR10,HR,Sonepat,Haryana
+HR11,HR,Gohana,Haryana
+HR12,HR,Rohtak,Haryana
+HR13,HR,Bahadurgarh,Haryana
+HR14,HR,Jhajjar,Haryana
+HR15,HR,Meham,Haryana
+HR16,HR,Bhiwani,Haryana
+HR17,HR,Siwani,Haryana
+HR18,HR,Loharu,Haryana
+HR19,HR,Charkhi Dadri,Haryana
+HR20,HR,Hisar,Haryana
+HR21,HR,Hansi,Haryana
+HR22,HR,Fatehabad,Haryana
+HR23,HR,Tohana,Haryana
+HR24,HR,Sirsa,Haryana
+HR25,HR,Dabwali,Haryana
+HR26,HR,Gurgaon,Haryana
+HR27,HR,Nuh,Haryana
+HR28,HR,Ferozepur Jhirka,Haryana
+HR29,HR,Ballabgarh,Haryana
+HR30,HR,Palwal,Haryana
+HR31,HR,Jind,Haryana
+HR32,HR,Narwana,Haryana
+HR33,HR,Safidon,Haryana
+HR34,HR,Mohindergarh,Haryana
+HR35,HR,Narnaul,Haryana
+HR36,HR,Rewari,Haryana
+HR37,HR,Ambala (commercial vehicles only),Haryana
+HR38,HR,Faridabad (commercial vehicles only),Haryana
+HR39,HR,Hisar (commercial vehicles only),Haryana
+HR40,HR,Assandh,Haryana
+HR41,HR,Pehowa,Haryana
+HR42,HR,Ganaur,Haryana
+HR43,HR,Kosli,Haryana
+HR44,HR,Ellenabad,Haryana
+HR45,HR,Karnal (commercial vehicles only),Haryana
+HR46,HR,Rohtak (commercial vehicles only),Haryana
+HR47,HR,Rewari (commercial vehicles only),Haryana
+HR48,HR,Tosham,Haryana
+HR49,HR,Kalka,Haryana
+HR50,HR,Hodal,Haryana
+HR51,HR,Faridabad,Haryana
+HR52,HR,Hatin,Haryana
+HR53,HR,Adampur,Haryana
+HR54,HR,Ambala Barara,Haryana
+HR55,HR,Gurgaon (commercial vehicles only),Haryana
+HR56,HR,Jind (commercial vehicles only),Haryana
+HR57,HR,Sirsa (commercial vehicles only),Haryana
+HR58,HR,"Jagadhari, Yamuna Nagar (commercial vehicles only)",Haryana
+HR59,HR,Ratia,Haryana
+HR60,HR,Samalkha,Haryana
+HR61,HR,Bhiwani (commercial vehicles only),Haryana
+HR62,HR,Fatehabad (commercial vehicles only),Haryana
+HR63,HR,Jhajjar (commercial vehicles only),Haryana
+HR64,HR,Kaithal (commercial vehicles only),Haryana
+HR65,HR,Kurukshetra (commercial vehicles only),Haryana
+HR66,HR,Narnaul (commercial vehicles only),Haryana
+HR67,HR,Panipat (commercial vehicles only),Haryana
+HR68,HR,Panchkula (commercial vehicles only),Haryana
+HR69,HR,Sonipat (commercial vehicles only),Haryana
+HR70,HR,This series belongs to the Transport Commissioner in Chandigarh,Haryana
+HR71,HR,Bilaspur,Haryana
+HR72,HR,Gurgaon (South),Haryana
+HR73,HR,Palwal,Haryana
+HR74,HR,Mewat (Nuh),Haryana
+HR75,HR,Indri,Haryana
+HR76,HR,Pataudi,Haryana
+HR77,HR,Beri,Haryana
+HR78,HR,Sahabad,Haryana
+HR79,HR,Kharkhoda,Haryana
+HR80,HR,Barwala,Haryana
+HR86,HR,Sonipat,Haryana
+HR88,HR,Kundli,Haryana
+HR99,HR,(temporary numbers),Haryana
+JH01,JH,Ranchi,Jharkhand
+JH02,JH,Hazaribagh / Ramgarh,Jharkhand
+JH03,JH,Daltonganj,Jharkhand
+JH04,JH,Dumka,Jharkhand
+JH05,JH,Jamshedpur,Jharkhand
+JH06,JH,Chaibasa,Jharkhand
+JH07,JH,Gumla,Jharkhand
+JH08,JH,Lohardaga,Jharkhand
+JH09,JH,Bokaro Steel City,Jharkhand
+JH10,JH,Dhanbad,Jharkhand
+JH11,JH,Giridih,Jharkhand
+JH12,JH,Koderma,Jharkhand
+JH13,JH,Chatra,Jharkhand
+JH14,JH,Garhwa,Jharkhand
+JH15,JH,Deoghar,Jharkhand
+JH16,JH,Pakur,Jharkhand
+JH17,JH,Godda,Jharkhand
+JH18,JH,Sahibganj,Jharkhand
+JH19,JH,Latehar,Jharkhand
+JH20,JH,Simdega,Jharkhand
+JH21,JH,Jamtara,Jharkhand
+JH22,JH,SaraikelaKharsawan,Jharkhand
+JK01,JK,Srinagar,Jammu & Kashmir
+JK02,JK,Jammu,Jammu & Kashmir
+JK03,JK,Anantnag,Jammu & Kashmir
+JK04,JK,Budgam,Jammu & Kashmir
+JK05,JK,Baramulla,Jammu & Kashmir
+JK06,JK,Doda,Jammu & Kashmir
+JK07,JK,Kargil,Jammu & Kashmir
+JK08,JK,Kathua,Jammu & Kashmir
+JK09,JK,Kupwara,Jammu & Kashmir
+JK10,JK,Leh,Jammu & Kashmir
+JK11,JK,Rajouri,Jammu & Kashmir
+JK12,JK,Poonch,Jammu & Kashmir
+JK13,JK,Pulwama,Jammu & Kashmir
+JK14,JK,Udhampur,Jammu & Kashmir
+JK15,JK,Bandipora,Jammu & Kashmir
+JK16,JK,Ganderbal,Jammu & Kashmir
+JK17,JK,Kishtwar,Jammu & Kashmir
+JK18,JK,Kulgam,Jammu & Kashmir
+JK19,JK,Ramban,Jammu & Kashmir
+JK20,JK,Reasi,Jammu & Kashmir
+JK21,JK,Samba,Jammu & Kashmir
+JK22,JK,Shopian,Jammu & Kashmir
+KA01,KA,Bangalore Central (Koramangala),Karnataka
+KA02,KA,Bangalore West (Rajajinagar),Karnataka
+KA03,KA,Bangalore East (Indiranagar),Karnataka
+KA04,KA,Bangalore North (Yeshwanthpur),Karnataka
+KA05,KA,Bangalore South (Jayanagar)]],Karnataka
+KA06,KA,Tumkur,Karnataka
+KA07,KA,Kolar,Karnataka
+KA08,KA,Kolar Gold Fields (KGF),Karnataka
+KA09,KA,Mysore West,Karnataka
+KA10,KA,Chamrajnagar,Karnataka
+KA11,KA,Mandya,Karnataka
+KA12,KA,Madikeri,Karnataka
+KA13,KA,Hassan,Karnataka
+KA14,KA,Shimoga,Karnataka
+KA15,KA,Sagara,Karnataka
+KA16,KA,Chitradurga,Karnataka
+KA17,KA,Davangere,Karnataka
+KA18,KA,Chickmagalur,Karnataka
+KA19,KA,Mangalore,Karnataka
+KA20,KA,Udupi,Karnataka
+KA21,KA,Puttur / Sullia,Karnataka
+KA22,KA,Belgaum,Karnataka
+KA23,KA,Chikkodi,Karnataka
+KA24,KA,Bailhongal,Karnataka
+KA25,KA,Dharwad,Karnataka
+KA26,KA,Gadag,Karnataka
+KA27,KA,Haveri,Karnataka
+KA28,KA,Bijapur,Karnataka
+KA29,KA,Bagalkot,Karnataka
+KA30,KA,Karwar,Karnataka
+KA31,KA,Sirsi,Karnataka
+KA32,KA,Gulbarga,Karnataka
+KA33,KA,Yadgir,Karnataka
+KA34,KA,Bellary,Karnataka
+KA35,KA,Hospet,Karnataka
+KA36,KA,Raichur,Karnataka
+KA37,KA,Koppal,Karnataka
+KA38,KA,Bidar,Karnataka
+KA39,KA,Bhalki,Karnataka
+KA40,KA,Chikkaballapur,Karnataka
+KA41,KA,"Rajarajeshwari Nagar, Bangalore Urban district",Karnataka
+KA42,KA,Ramanagara,Karnataka
+KA43,KA,"Devanahalli, Bangalore Rural district",Karnataka
+KA44,KA,Tiptur,Karnataka
+KA45,KA,Hunsur,Karnataka
+KA46,KA,Sakleshpur,Karnataka
+KA47,KA,Honnavar,Karnataka
+KA48,KA,Jamkhandi,Karnataka
+KA49,KA,Gokak,Karnataka
+KA50,KA,"Yelahanka, Bangalore Urban district",Karnataka
+KA51,KA,"Electronics City, Bangalore Urban district",Karnataka
+KA52,KA,"Nelamangala, Bangalore Urban district",Karnataka
+KA53,KA,"K.R. Puram, Bangalore Urban district",Karnataka
+KA54,KA,Nagamangala,Karnataka
+KA55,KA,Mysore East,Karnataka
+KA56,KA,Basavakalyan,Karnataka
+KA57,KA,"Shantinagar, Bangalore Urban district (only for KSRTC, BMTC and autos[1])",Karnataka
+KL01,KL,Thiruvananthapuram City,Kerala
+KL02,KL,Kollam,Kerala
+KL03,KL,Pathanamthitta,Kerala
+KL04,KL,Alappuzha,Kerala
+KL05,KL,Kottayam,Kerala
+KL06,KL,Idukki,Kerala
+KL07,KL,Eranakulam,Kerala
+KL08,KL,Thrissur,Kerala
+KL09,KL,Palakkad,Kerala
+KL10,KL,Malappuram,Kerala
+KL11,KL,Kozhikode,Kerala
+KL12,KL,Wayanad,Kerala
+KL13,KL,Kannur,Kerala
+KL14,KL,Kasargode,Kerala
+KL15,KL,Thiruvananthapuram (Kerala State Road Transport Corporation buses),Kerala
+KL16,KL,ThiruvananthapuramAttingal,Kerala
+KL17,KL,Muvattupuzha,Kerala
+KL18,KL,Vadakara,Kerala
+KL19,KL,ThiruvananthapuramParassala,Kerala
+KL20,KL,ThiruvananthapuramNeyyattinkara,Kerala
+KL21,KL,ThiruvananthapuramNedumangad,Kerala
+KL22,KL,Kazhakkoottam,Kerala
+KL23,KL,Karunagapally,Kerala
+KL24,KL,Kottarakara,Kerala
+KL25,KL,Punalur,Kerala
+KL26,KL,Adoor,Kerala
+KL27,KL,Thiruvalla,Kerala
+KL28,KL,Mallappally,Kerala
+KL29,KL,Kayamkulam,Kerala
+KL30,KL,Chengannur,Kerala
+KL31,KL,Mavelikara,Kerala
+KL32,KL,Cherthala,Kerala
+KL33,KL,Changanassery,Kerala
+KL34,KL,Kanjirappally,Kerala
+KL35,KL,Pala,Kerala
+KL36,KL,Vaikom,Kerala
+KL37,KL,Vandiperiyar,Kerala
+KL38,KL,Thodupuzha,Kerala
+KL39,KL,Thripunithura,Kerala
+KL40,KL,Perumbavoor,Kerala
+KL41,KL,Aluva,Kerala
+KL42,KL,North Paravur,Kerala
+KL43,KL,Mattancherry,Kerala
+KL44,KL,kothamangalam,Kerala
+KL45,KL,Irinjalakuda,Kerala
+KL46,KL,Guruvayur,Kerala
+KL47,KL,Kodungallur,Kerala
+KL48,KL,Wadakkancherry,Kerala
+KL49,KL,Alathur,Kerala
+KL50,KL,Mannarghat,Kerala
+KL51,KL,Ottappalam,Kerala
+KL52,KL,Pattambi,Kerala
+KL53,KL,Perinthalmanna,Kerala
+KL54,KL,Ponnani,Kerala
+KL55,KL,Tirur,Kerala
+KL56,KL,Koyilandi,Kerala
+KL57,KL,Koduvally,Kerala
+KL58,KL,Thalassery,Kerala
+KL59,KL,Thaliparamba,Kerala
+KL60,KL,Kanhangad,Kerala
+KL61,KL,Kunnathur,Kerala
+KL62,KL,Ranni,Kerala
+KL63,KL,Angamaly,Kerala
+KL64,KL,Chalakkudy,Kerala
+KL65,KL,Thirurangadi,Kerala
+LD01,LD,Kavaratti,Lakshadweep
+MH01,MH,Mumbai (Central) RTO is located in Tardeo,Maharashtra
+MH02,MH,Mumbai (West) RTO is located in Andheri West,Maharashtra
+MH03,MH,Mumbai (East) RTO is located in Wadala,Maharashtra
+MH04,MH,Thane,Maharashtra
+MH05,MH,"Thane (Central Suburbs): Kalyan, Dombivli, Ulhasnagar, Ambernath and Badlapur RTO is located in Kalyan",Maharashtra
+MH06,MH,"Raigad RTO is located in Pen (does not include Navi Mumbai, Kharghar to Panvel to Pen)",Maharashtra
+MH07,MH,Sindhudurg,Maharashtra
+MH08,MH,Ratnagiri,Maharashtra
+MH09,MH,Kolhapur,Maharashtra
+MH10,MH,Sangli,Maharashtra
+MH11,MH,Satara,Maharashtra
+MH12,MH,Pune,Maharashtra
+MH13,MH,Solapur,Maharashtra
+MH14,MH,Pune (Outskirts) RTO is located in PimpriChinchwad,Maharashtra
+MH15,MH,Nashik,Maharashtra
+MH16,MH,Ahmednagar,Maharashtra
+MH17,MH,Shrirampur,Maharashtra
+MH18,MH,Dhule,Maharashtra
+MH19,MH,Jalgaon,Maharashtra
+MH20,MH,Aurangabad,Maharashtra
+MH21,MH,Jalna,Maharashtra
+MH22,MH,Parbhani,Maharashtra
+MH23,MH,Beed,Maharashtra
+MH24,MH,Latur,Maharashtra
+MH25,MH,Osmanabad,Maharashtra
+MH26,MH,Nanded,Maharashtra
+MH27,MH,Amravati,Maharashtra
+MH28,MH,Buldana,Maharashtra
+MH29,MH,Yavatmal RTO is located on Nagpur Road,Maharashtra
+MH30,MH,Akola,Maharashtra
+MH31,MH,Nagpur,Maharashtra
+MH32,MH,Wardha,Maharashtra
+MH33,MH,Gadchiroli,Maharashtra
+MH34,MH,Chandrapur,Maharashtra
+MH35,MH,Gondia,Maharashtra
+MH36,MH,Bhandara,Maharashtra
+MH37,MH,Washim,Maharashtra
+MH38,MH,Hingoli,Maharashtra
+MH39,MH,Nandurbar,Maharashtra
+MH40,MH,"Wadi, Nagpur (rural)",Maharashtra
+MH41,MH,Malegaon,Maharashtra
+MH42,MH,Baramati,Maharashtra
+MH43,MH,Navi Mumbai RTO is located in Vashi (Sanpada),Maharashtra
+MH44,MH,Ambejogai,Maharashtra
+MH45,MH,Akluj,Maharashtra
+MH46,MH,Panvel,Maharashtra
+MH47,MH,"Borivali, Mumbai (Western Suburbs from Goregaon to Dahisar)[2]",Maharashtra
+MH48,MH,Vasai Thane (Western Suburbs from Vasai) RTO is located in Virar,Maharashtra
+MH49,MH,Nagpur (East) RTO is located on Bhandara Road,Maharashtra
+MH50,MH,Karad (Satara Rural) RTO is located in Karad,Maharashtra
+ML01,ML,Shillong (government vehicles),Meghalaya
+ML02,ML,Shillong (police vehicles),Meghalaya
+ML03,ML,Shillong (vehicles owned by transport corporations),Meghalaya
+ML04,ML,Jaintia Hills,Meghalaya
+ML05,ML,East Khasi Hills,Meghalaya
+ML06,ML,West Khasi Hills,Meghalaya
+ML07,ML,East Garo Hills,Meghalaya
+ML08,ML,West Garo Hills,Meghalaya
+ML09,ML,South Garo Hills,Meghalaya
+ML10,ML,RiBhoi,Meghalaya
+MN01,MN,Imphal,Manipur
+MN02,MN,Churachandpur,Manipur
+MN03,MN,Kangpokpi,Manipur
+MN04,MN,Thoubal,Manipur
+MP01,MP,State Governor's Vehicle,Madhya Pradesh
+MP02,MP,M.P. Government Vehicle,Madhya Pradesh
+MP03,MP,M.P. Police Vehicle,Madhya Pradesh
+MP04,MP,Bhopal,Madhya Pradesh
+MP05,MP,Hoshangabad,Madhya Pradesh
+MP06,MP,Morena,Madhya Pradesh
+MP07,MP,Gwalior,Madhya Pradesh
+MP08,MP,Guna,Madhya Pradesh
+MP09,MP,Indore,Madhya Pradesh
+MP10,MP,Khargone,Madhya Pradesh
+MP11,MP,Dhar,Madhya Pradesh
+MP12,MP,Khandwa,Madhya Pradesh
+MP13,MP,Ujjain,Madhya Pradesh
+MP14,MP,Mandsaur,Madhya Pradesh
+MP15,MP,Sagar,Madhya Pradesh
+MP16,MP,Chhatarpur,Madhya Pradesh
+MP17,MP,Rewa,Madhya Pradesh
+MP18,MP,Shahdol,Madhya Pradesh
+MP19,MP,Satna,Madhya Pradesh
+MP20,MP,Jabalpur,Madhya Pradesh
+MP21,MP,Katni,Madhya Pradesh
+MP22,MP,Seoni,Madhya Pradesh
+MP23,MP,Raipur (not in use),Madhya Pradesh
+MP24,MP,Durg (not in use),Madhya Pradesh
+MP25,MP,Jagdalpur (not in use),Madhya Pradesh
+MP26,MP,Bilaspur (not in use),Madhya Pradesh
+MP27,MP,Ambikapur (not in use),Madhya Pradesh
+MP28,MP,Chhindwara,Madhya Pradesh
+MP29,MP,Rajnandgaon (not in use),Madhya Pradesh
+MP30,MP,Bhind,Madhya Pradesh
+MP31,MP,Sheopur,Madhya Pradesh
+MP32,MP,Datia,Madhya Pradesh
+MP33,MP,Shivpuri,Madhya Pradesh
+MP34,MP,Damoh,Madhya Pradesh
+MP35,MP,Panna,Madhya Pradesh
+MP36,MP,Tikamgarh,Madhya Pradesh
+MP37,MP,Sehore,Madhya Pradesh
+MP38,MP,Raisen,Madhya Pradesh
+MP39,MP,Rajgarh,Madhya Pradesh
+MP40,MP,Vidisha,Madhya Pradesh
+MP41,MP,Dewas,Madhya Pradesh
+MP42,MP,Shajapur,Madhya Pradesh
+MP43,MP,Ratlam,Madhya Pradesh
+MP44,MP,Neemuch,Madhya Pradesh
+MP45,MP,Jhabua,Madhya Pradesh
+MP46,MP,Badwani,Madhya Pradesh
+MP47,MP,Harda,Madhya Pradesh
+MP48,MP,Betul,Madhya Pradesh
+MP49,MP,Narsinghpur,Madhya Pradesh
+MP50,MP,Balaghat,Madhya Pradesh
+MP51,MP,Mandla,Madhya Pradesh
+MP52,MP,Dindori,Madhya Pradesh
+MP53,MP,Sidhi,Madhya Pradesh
+MP54,MP,Umariya,Madhya Pradesh
+MP55,MP,not in use,Madhya Pradesh
+MP56,MP,not in use,Madhya Pradesh
+MP57,MP,(not alloted),Madhya Pradesh
+MP58,MP,not in use,Madhya Pradesh
+MP59,MP,(not alloted),Madhya Pradesh
+MP60,MP,(not alloted),Madhya Pradesh
+MP61,MP,(not alloted),Madhya Pradesh
+MP62,MP,(not alloted),Madhya Pradesh
+MP63,MP,(not alloted),Madhya Pradesh
+MP64,MP,(not alloted),Madhya Pradesh
+MP65,MP,Anoopur,Madhya Pradesh
+MP66,MP,Singrauli,Madhya Pradesh
+MP67,MP,Ashoknagar,Madhya Pradesh
+MP68,MP,Burhanpur,Madhya Pradesh
+MP69,MP,Alirajpur (upcoming),Madhya Pradesh
+MZ01,MZ,Aizawl,Mizoram
+MZ02,MZ,Lunglei,Mizoram
+MZ03,MZ,Saiha,Mizoram
+MZ04,MZ,Champhai,Mizoram
+MZ05,MZ,Kolasib,Mizoram
+MZ06,MZ,Serchhip,Mizoram
+MZ07,MZ,Lawngtlai,Mizoram
+MZ08,MZ,Mamit,Mizoram
+NL01,NL,Kohima,Nagaland
+NL02,NL,Mokokchung,Nagaland
+NL03,NL,Tuensang,Nagaland
+NL04,NL,Mon,Nagaland
+NL05,NL,Wokha,Nagaland
+NL06,NL,Zunheboto,Nagaland
+NL07,NL,Dimapur,Nagaland
+NL08,NL,Phek,Nagaland
+OR01,OR,Balasore,Orissa
+OR02,OR,Bhubaneswar,Orissa
+OR03,OR,Bolangir,Orissa
+OR04,OR,Chandikhole,Orissa
+OR05,OR,Cuttack,Orissa
+OR06,OR,Dhenkanal,Orissa
+OR07,OR,Ganjam,Orissa
+OR08,OR,Kalahandi,Orissa
+OR09,OR,Keonjhar,Orissa
+OR10,OR,Koraput,Orissa
+OR11,OR,Mayurbhanj,Orissa
+OR12,OR,Phulabani,Orissa
+OR13,OR,Puri,Orissa
+OR14,OR,Rourkela,Orissa
+OR15,OR,Sambalpur,Orissa
+OR16,OR,Sundergarh,Orissa
+OR17,OR,Baragarh,Orissa
+OR18,OR,Rayagada,Orissa
+OR19,OR,Angul,Orissa
+OR20,OR,Gajapati,Orissa
+OR21,OR,Jagatsinghpur,Orissa
+OR22,OR,Bhadrak,Orissa
+OR23,OR,Jharsuguda,Orissa
+OR24,OR,Nabarangpur,Orissa
+OR25,OR,Nayagarh,Orissa
+OR26,OR,Nuapada,Orissa
+OR27,OR,Boudh,Orissa
+OR28,OR,Debagarh,Orissa
+OR29,OR,Kendarapara,Orissa
+OR30,OR,Malkangiri,Orissa
+OR31,OR,Sonepur,Orissa
+PB01,PB,Taxis,Punjab
+PB02,PB,Amritsar,Punjab
+PB03,PB,Bathinda,Punjab
+PB04,PB,Faridkot,Punjab
+PB05,PB,Ferozepur,Punjab
+PB06,PB,Gurdaspur,Punjab
+PB07,PB,Hoshiarpur,Punjab
+PB08,PB,Jalandhar,Punjab
+PB09,PB,Kapurthala,Punjab
+PB10,PB,Ludhiana,Punjab
+PB11,PB,Patiala,Punjab
+PB12,PB,Ropar,Punjab
+PB13,PB,Sangrur,Punjab
+PB14,PB,Ajnala,Punjab
+PB15,PB,Abohar,Punjab
+PB16,PB,Anandpur Sahib,Punjab
+PB17,PB,Baba Bakala,Punjab
+PB18,PB,Batala,Punjab
+PB19,PB,Barnala,Punjab
+PB20,PB,Balachaur,Punjab
+PB21,PB,Dasua,Punjab
+PB22,PB,Fazilka,Punjab
+PB23,PB,Fatehgarh Sahib,Punjab
+PB24,PB,Garhshankar,Punjab
+PB25,PB,Jagraon,Punjab
+PB26,PB,Khanna,Punjab
+PB27,PB,Kharar,Punjab
+PB28,PB,Malerkotla,Punjab
+PB29,PB,Moga,Punjab
+PB30,PB,Muktsar,Punjab
+PB31,PB,Mansa,Punjab
+PB32,PB,Nawanshahr,Punjab
+PB33,PB,Nakodar,Punjab
+PB34,PB,Nabha,Punjab
+PB35,PB,Pathankot,Punjab
+PB36,PB,Phagwara,Punjab
+PB37,PB,Phillaur,Punjab
+PB38,PB,Patti,Punjab
+PB39,PB,Rajpura,Punjab
+PB40,PB,Rampura Phul,Punjab
+PB41,PB,Sultanpur Lodhi,Punjab
+PB42,PB,Samana,Punjab
+PB43,PB,Samrala,Punjab
+PB44,PB,Sunam,Punjab
+PB45,PB,Talwandi Sabo,Punjab
+PB46,PB,Tarn Taran,Punjab
+PB47,PB,Zira,Punjab
+PB48,PB,Amloh,Punjab
+PB49,PB,Khamano,Punjab
+PB50,PB,Budhlada,Punjab
+PB51,PB,Jhunir / Sardulgarh,Punjab
+PB52,PB,Bassi Pathana,Punjab
+PB53,PB,Malout,Punjab
+PB54,PB,Mukerian,Punjab
+PB55,PB,Payal,Punjab
+PB56,PB,Raikot,Punjab
+PB57,PB,Bhulath,Punjab
+PB58,PB,Dera Baba Nanak,Punjab
+PB59,PB,Dhuri,Punjab
+PB60,PB,Gidderbaha,Punjab
+PB61,PB,Jalalabad,Punjab
+PB62,PB,Jaitu,Punjab
+PB63,PB,Khadoor Sahib,Punjab
+PB64,PB,Moonak,Punjab
+PB65,PB,Mohali,Punjab
+PB66,PB,Nihal Singh Wala,Punjab
+PB67,PB,Shahkot,Punjab
+PB68,PB,Dhar,Punjab
+PB69,PB,Bagha Purana,Punjab
+PB70,PB,Dera Bassi,Punjab
+PB71,PB,Chamkaur Sahib,Punjab
+PB72,PB,Patran,Punjab
+PB73,PB,Tappa Mandi,Punjab
+PB74,PB,Nangal,Punjab
+PB75,PB,Lehra,Punjab
+PY01,PY,Pondicherry,Pondicherry
+PY02,PY,Karaikal,Pondicherry
+PY03,PY,Mahe,Pondicherry
+PY04,PY,Yanam,Pondicherry
+RJ01,RJ,Ajmer,Rajasthan
+RJ02,RJ,Alwar,Rajasthan
+RJ03,RJ,Banswara,Rajasthan
+RJ04,RJ,Barmer,Rajasthan
+RJ05,RJ,Bharatpur,Rajasthan
+RJ06,RJ,Bhilwara,Rajasthan
+RJ07,RJ,Bikaner,Rajasthan
+RJ08,RJ,Bundi,Rajasthan
+RJ09,RJ,Chittaurgarh,Rajasthan
+RJ10,RJ,Churu,Rajasthan
+RJ11,RJ,Dholpur,Rajasthan
+RJ12,RJ,Dungarpur,Rajasthan
+RJ13,RJ,Sri Ganganagar,Rajasthan
+RJ14,RJ,Jaipur,Rajasthan
+RJ15,RJ,Jaisalmer,Rajasthan
+RJ16,RJ,Jalore,Rajasthan
+RJ17,RJ,Jhalawar,Rajasthan
+RJ18,RJ,Jhunjhunu,Rajasthan
+RJ19,RJ,Jodhpur,Rajasthan
+RJ20,RJ,Kota,Rajasthan
+RJ21,RJ,Nagaur,Rajasthan
+RJ22,RJ,Pali,Rajasthan
+RJ23,RJ,Sikar,Rajasthan
+RJ24,RJ,Sirohi,Rajasthan
+RJ25,RJ,Sawai Madhopur,Rajasthan
+RJ26,RJ,Tonk,Rajasthan
+RJ27,RJ,Udaipur,Rajasthan
+RJ28,RJ,Baran,Rajasthan
+RJ29,RJ,Dausa,Rajasthan
+RJ30,RJ,Rajsamand,Rajasthan
+RJ31,RJ,Hanumangarh,Rajasthan
+RJ32,RJ,Kotputli,Rajasthan
+RJ33,RJ,Ramganj Mandi,Rajasthan
+RJ34,RJ,Karauli,Rajasthan
+RJ35,RJ,Pratapgarh,Rajasthan
+RJ36,RJ,Beawar,Rajasthan
+RJ37,RJ,Didwana,Rajasthan
+RJ38,RJ,Rawhhuu,Rajasthan
+SK01,SK,"Gangtok, East Sikkim",Sikkim
+SK02,SK,"Gyalshing, West Sikkim",Sikkim
+SK03,SK,"Mangan, North Sikkim",Sikkim
+SK04,SK,"Jorethang, South Sikkim",Sikkim
+TG01,TG,Adilabad,Telangana
+TG02,TG,Karimnagar,Telangana
+TG03,TG,Hanumakonda (Warangal Urban),Telangana
+TG04,TG,Khammam,Telangana
+TG05,TG,Nalgonda,Telangana
+TG06,TG,Mahabubnagar,Telangana
+TG07,TG,Rangareddy,Telangana
+TG08,TG,Medchal-Malkajgiri,Telangana
+TG09,TG,Hyderabad Central (Khairatabad),Telangana
+TG10,TG,Hyderabad North (Secunderabad),Telangana
+TG11,TG,Hyderabad East (Malakpet),Telangana
+TG12,TG,Hyderabad South (Bahadurpura),Telangana
+TG13,TG,Hyderabad West (Tolichowki),Telangana
+TG14,TG,Hyderabad (Reserved),Telangana
+TG15,TG,Sangareddy,Telangana
+TG16,TG,Nizamabad,Telangana
+TG17,TG,Kamareddy,Telangana
+TG18,TG,Nirmal,Telangana
+TG19,TG,Mancherial,Telangana
+TG20,TG,Kumuram Bheem Asifabad,Telangana
+TG21,TG,Jagtial,Telangana
+TG22,TG,Peddapalli,Telangana
+TG23,TG,Rajanna Sircilla,Telangana
+TG24,TG,Warangal (Warangal Rural),Telangana
+TG25,TG,Jayashankar Bhupalpally,Telangana
+TG26,TG,Mahbubabad,Telangana
+TG27,TG,Jangaon,Telangana
+TG28,TG,Bhadradri Kothagudem,Telangana
+TG29,TG,Suryapet,Telangana
+TG30,TG,Yadadri Bhuvanagiri,Telangana
+TG31,TG,Nagarkurnool,Telangana
+TG32,TG,Wanaparthy,Telangana
+TG33,TG,Jogulamba Gadwal,Telangana
+TG34,TG,Vikarabad,Telangana
+TG35,TG,Medak,Telangana
+TG36,TG,Siddipet,Telangana
+TG37,TG,Mulugu,Telangana
+TG38,TG,Narayanpet,Telangana
+TN01,TN,Chennai Central (Ayanavaram),Tamil Nadu
+TN02,TN,Chennai West (Anna Nagar),Tamil Nadu
+TN03,TN,Chennai North East (Tondiarpet),Tamil Nadu
+TN04,TN,Chennai East (Basin Bridge),Tamil Nadu
+TN05,TN,Chennai North (Vyasarpadi),Tamil Nadu
+TN06,TN,Chennai South East (Mandaveli),Tamil Nadu
+TN07,TN,Chennai South (Thiruvanmiyur),Tamil Nadu
+TN09,TN,Chennai West (K.K. Nagar),Tamil Nadu
+TN10,TN,Chennai South West (Valasarawakkam),Tamil Nadu
+TN11,TN,Tambaram,Tamil Nadu
+TN16,TN,Tindivanam,Tamil Nadu
+TN18,TN,Sengundram,Tamil Nadu
+TN19,TN,Chengalpattu,Tamil Nadu
+TN20,TN,Tiruvallur,Tamil Nadu
+TN21,TN,Kanchipuram,Tamil Nadu
+TN22,TN,Meenambakkam,Tamil Nadu
+TN23,TN,Vellore,Tamil Nadu
+TN24,TN,Krishnagiri,Tamil Nadu
+TN25,TN,Thiruvannamalai,Tamil Nadu
+TN28,TN,Namakkal,Tamil Nadu
+TN29,TN,Dharmapuri,Tamil Nadu
+TN30,TN,Salem (West),Tamil Nadu
+TN31,TN,Cuddalore,Tamil Nadu
+TN32,TN,Villupuram,Tamil Nadu
+TN33,TN,Erode,Tamil Nadu
+TN34,TN,Thiruchengode,Tamil Nadu
+TN36,TN,Gobichettipalayam,Tamil Nadu
+TN37,TN,Coimbatore (South),Tamil Nadu
+TN38,TN,Coimbatore (North),Tamil Nadu
+TN39,TN,Tirupur (North),Tamil Nadu
+TN40,TN,Mettupalayam,Tamil Nadu
+TN41,TN,Pollachi,Tamil Nadu
+TN42,TN,Tirupur (South),Tamil Nadu
+TN43,TN,Uthagamandalam,Tamil Nadu
+TN45,TN,Tiruchirapalli,Tamil Nadu
+TN46,TN,Perambalur,Tamil Nadu
+TN47,TN,Karur,Tamil Nadu
+TN48,TN,Srirangam (Tiruchirapalli),Tamil Nadu
+TN49,TN,Thanjavur,Tamil Nadu
+TN50,TN,Tiruvarur,Tamil Nadu
+TN51,TN,Nagapattinam,Tamil Nadu
+TN52,TN,Sankagiri,Tamil Nadu
+TN54,TN,Salem (East),Tamil Nadu
+TN55,TN,Pudukottai,Tamil Nadu
+TN56,TN,Perundurai,Tamil Nadu
+TN57,TN,Dindigul,Tamil Nadu
+TN58,TN,Madurai (South),Tamil Nadu
+TN59,TN,Madurai (North),Tamil Nadu
+TN60,TN,Theni,Tamil Nadu
+TN61,TN,Ariyalur,Tamil Nadu
+TN63,TN,Sivagangai,Tamil Nadu
+TN64,TN,Madurai (Central),Tamil Nadu
+TN65,TN,Ramanathapuram,Tamil Nadu
+TN66,TN,Coimbatore (Central),Tamil Nadu
+TN67,TN,Virudhunagar,Tamil Nadu
+TN68,TN,Kumbakonam,Tamil Nadu
+TN69,TN,Tuticorin,Tamil Nadu
+TN70,TN,Hosur,Tamil Nadu
+TN72,TN,Tirunelveli,Tamil Nadu
+TN73,TN,Ranipet,Tamil Nadu
+TN74,TN,Nagercoil,Tamil Nadu
+TN75,TN,Marthandam,Tamil Nadu
+TN76,TN,Tenkasi,Tamil Nadu
+TN77,TN,Attur,Tamil Nadu
+TN78,TN,Dharapuram,Tamil Nadu
+TR01,TR,Agartala,Tripura
+TR02,TR,Kailashahar,Tripura
+TR03,TR,Udaipura,Tripura
+TS01,TS,Adilabad,Telangana
+TS02,TS,Karimnagar,Telangana
+TS03,TS,Hanumakonda (Warangal Urban),Telangana
+TS04,TS,Khammam,Telangana
+TS05,TS,Nalgonda,Telangana
+TS06,TS,Mahabubnagar,Telangana
+TS07,TS,Rangareddy,Telangana
+TS08,TS,Medchal-Malkajgiri,Telangana
+TS09,TS,Hyderabad Central (Khairatabad),Telangana
+TS10,TS,Hyderabad North (Secunderabad),Telangana
+TS11,TS,Hyderabad East (Malakpet),Telangana
+TS12,TS,Hyderabad South (Bahadurpura),Telangana
+TS13,TS,Hyderabad West (Tolichowki),Telangana
+TS14,TS,Hyderabad (Reserved),Telangana
+TS15,TS,Sangareddy,Telangana
+TS16,TS,Nizamabad,Telangana
+TS17,TS,Kamareddy,Telangana
+TS18,TS,Nirmal,Telangana
+TS19,TS,Mancherial,Telangana
+TS20,TS,Kumuram Bheem Asifabad,Telangana
+TS21,TS,Jagtial,Telangana
+TS22,TS,Peddapalli,Telangana
+TS23,TS,Rajanna Sircilla,Telangana
+TS24,TS,Warangal (Warangal Rural),Telangana
+TS25,TS,Jayashankar Bhupalpally,Telangana
+TS26,TS,Mahbubabad,Telangana
+TS27,TS,Jangaon,Telangana
+TS28,TS,Bhadradri Kothagudem,Telangana
+TS29,TS,Suryapet,Telangana
+TS30,TS,Yadadri Bhuvanagiri,Telangana
+TS31,TS,Nagarkurnool,Telangana
+TS32,TS,Wanaparthy,Telangana
+TS33,TS,Jogulamba Gadwal,Telangana
+TS34,TS,Vikarabad,Telangana
+TS35,TS,Medak,Telangana
+TS36,TS,Siddipet,Telangana
+TS37,TS,Mulugu,Telangana
+TS38,TS,Narayanpet,Telangana
+UA07,UA,Dehra Dun (UK07TC for taxis),Uttarakhand
+UK01,UK,Almora,Uttarakhand
+UK02,UK,Bageshwar,Uttarakhand
+UK03,UK,Champawat,Uttarakhand
+UK04,UK,Nanital,Uttarakhand
+UK05,UK,Pithoragarh,Uttarakhand
+UK06,UK,Udham Singh Nagar,Uttarakhand
+UK08,UK,Haridwar,Uttarakhand
+UK09,UK,Tehri,Uttarakhand
+UK10,UK,Uttarkashi,Uttarakhand
+UK11,UK,Chamoli,Uttarakhand
+UK12,UK,Pauri,Uttarakhand
+UK13,UK,Rudraprayag,Uttarakhand
+UP01,UP,Almora (not longer in use),Uttar Pradesh
+UP02,UP,Haldwani (not longer in use�?),Uttar Pradesh
+UP03,UP,Pithoragarh (not longer in use),Uttar Pradesh
+UP04,UP,Udham Singh Nagar (not longer in use),Uttar Pradesh
+UP05,UP,Chamoli (not longer in use),Uttar Pradesh
+UP06,UP,Pauri (not longer in use),Uttar Pradesh
+UP07,UP,Dehradun (not longer in use),Uttar Pradesh
+UP08,UP,Tehri (not longer in use),Uttar Pradesh
+UP09,UP,Uttarkashi (not longer in use),Uttar Pradesh
+UP10,UP,Haridwar (not longer in use),Uttar Pradesh
+UP11,UP,Saharanpur,Uttar Pradesh
+UP12,UP,Muzaffarnagar,Uttar Pradesh
+UP13,UP,Bulandshahr,Uttar Pradesh
+UP14,UP,Ghaziabad,Uttar Pradesh
+UP15,UP,"Meerut (UP15AT for taxis, UP15AG for government vehicles",Uttar Pradesh
+UP16,UP,NOIDA / Gautam Buddha Nagar,Uttar Pradesh
+UP17,UP,Baghpat,Uttar Pradesh
+UP18,UP,Prabudh Nagar,Uttar Pradesh
+UP20,UP,Bijnor,Uttar Pradesh
+UP21,UP,Moradabad,Uttar Pradesh
+UP22,UP,Rampur,Uttar Pradesh
+UP23,UP,Jyotiba Phule Nagar,Uttar Pradesh
+UP24,UP,Badaun,Uttar Pradesh
+UP25,UP,Bareilly,Uttar Pradesh
+UP26,UP,Pilibhit,Uttar Pradesh
+UP27,UP,Shahjahanpur,Uttar Pradesh
+UP28,UP,Ayodhya,Uttar Pradesh
+UP29,UP,to be alloted,Uttar Pradesh
+UP30,UP,Hardoi,Uttar Pradesh
+UP31,UP,Kheri,Uttar Pradesh
+UP32,UP,Lucknow,Uttar Pradesh
+UP33,UP,Raebareli,Uttar Pradesh
+UP34,UP,Sitapur,Uttar Pradesh
+UP35,UP,Unnao,Uttar Pradesh
+UP36,UP,Lucknow (when UP32 will be exhausted),Uttar Pradesh
+UP37,UP,Hapur,Uttar Pradesh
+UP40,UP,Bahraich,Uttar Pradesh
+UP41,UP,Barabanki,Uttar Pradesh
+UP42,UP,Faizabad,Uttar Pradesh
+UP43,UP,Gonda,Uttar Pradesh
+UP44,UP,Sultanpur,Uttar Pradesh
+UP45,UP,Ambedkar Nagar,Uttar Pradesh
+UP46,UP,Shrawasti,Uttar Pradesh
+UP47,UP,Balrampur,Uttar Pradesh
+UP50,UP,Azamgarh,Uttar Pradesh
+UP51,UP,Basti,Uttar Pradesh
+UP52,UP,Deoria,Uttar Pradesh
+UP53,UP,Gorakhpur for private vehicles,Uttar Pradesh
+UP54,UP,Mau,Uttar Pradesh
+UP55,UP,Siddharth Nagar,Uttar Pradesh
+UP56,UP,Mahrajganj,Uttar Pradesh
+UP57,UP,Padrauna,Uttar Pradesh
+UP58,UP,Sant Kabir Nagar,Uttar Pradesh
+UP59,UP,to be alloted,Uttar Pradesh
+UP60,UP,Ballia,Uttar Pradesh
+UP61,UP,Ghazipur,Uttar Pradesh
+UP62,UP,Jaunpur,Uttar Pradesh
+UP63,UP,Mirzapur,Uttar Pradesh
+UP64,UP,Sonbhadra,Uttar Pradesh
+UP65,UP,Varanasi,Uttar Pradesh
+UP66,UP,Bhadohi,Uttar Pradesh
+UP67,UP,Chandauli,Uttar Pradesh
+UP68,UP,to be alloted,Uttar Pradesh
+UP69,UP,to be alloted,Uttar Pradesh
+UP70,UP,Allahabad,Uttar Pradesh
+UP71,UP,Fatehpur,Uttar Pradesh
+UP72,UP,Pratapgarh,Uttar Pradesh
+UP73,UP,Kaushambi,Uttar Pradesh
+UP74,UP,Kannauj,Uttar Pradesh
+UP75,UP,Etawah,Uttar Pradesh
+UP76,UP,Farrukhabad,Uttar Pradesh
+UP77,UP,Kanpur Dehat (rural),Uttar Pradesh
+UP78,UP,Kanpur Urban,Uttar Pradesh
+UP79,UP,Auraiya,Uttar Pradesh
+UP80,UP,Agra,Uttar Pradesh
+UP81,UP,Aligarh,Uttar Pradesh
+UP82,UP,Etah,Uttar Pradesh
+UP83,UP,Firozabad,Uttar Pradesh
+UP84,UP,Mainpuri,Uttar Pradesh
+UP85,UP,Mathura,Uttar Pradesh
+UP86,UP,Mahamaya Nagar,Uttar Pradesh
+UP87,UP,Kanshiram Nagar,Uttar Pradesh
+UP88,UP,to be alloted,Uttar Pradesh
+UP89,UP,to be alloted,Uttar Pradesh
+UP90,UP,Banda,Uttar Pradesh
+UP91,UP,Hamirpur,Uttar Pradesh
+UP92,UP,Jalaun,Uttar Pradesh
+UP93,UP,Jhansi,Uttar Pradesh
+UP94,UP,Lalitpur,Uttar Pradesh
+UP95,UP,Mahoba,Uttar Pradesh
+UP96,UP,Chitrakoot Dham (Karwi),Uttar Pradesh
+WB01,WB,Kolkata (twowheelers) exhausted,West Bengal
+WB02,WB,Kolkata (private fourwheelers),West Bengal
+WB03,WB,Kolkata (goods carriages),West Bengal
+WB04,WB,Kolkata (passenger vehicles),West Bengal
+WB05,WB,"Kolkata (tractors, trailers, cranes)",West Bengal
+WB06,WB,Kolkata (private fourwheelers),West Bengal
+WB07,WB,Kolkata (twowheelers),West Bengal
+WB08,WB,Kolkata to be used,West Bengal
+WB09,WB,Kolkata to be used,West Bengal
+WB10,WB,Kolkata to be used,West Bengal
+WB11,WB,Howrah (transport vehicles),West Bengal
+WB12,WB,"Howrah (other than transport vehicles),",West Bengal
+WB13,WB,Howrah to be used,West Bengal
+WB14,WB,Howrah (other than transport vehicles) till WB14 K,West Bengal
+WB15,WB,Hooghly (transport vehicles),West Bengal
+WB16,WB,Hooghly (other than transport vehicles) exhausted,West Bengal
+WB18,WB,Hooghly (other than transport vehicles),West Bengal
+WB19,WB,"South 24 Parganas, Alipore (transport vehicles)",West Bengal
+WB20,WB,"South 24 Parganas, Alipore (other than transport vehicles) exhausted for twowheelers",West Bengal
+WB22,WB,"South 24 Parganas, Alipore (other than transport vehicles)",West Bengal
+WB23,WB,Barrackpore (transport vehicles),West Bengal
+WB24,WB,Barrackpore (other than transport vehicles),West Bengal
+WB25,WB,Barasat (transport vehicles),West Bengal
+WB26,WB,Barasat (other than transport vehicles),West Bengal
+WB29,WB,Tamluk (transport vehicles),West Bengal
+WB30,WB,Tamluk (other than transport vehicles),West Bengal
+WB31,WB,Contai (transport vehicles),West Bengal
+WB32,WB,Contai (other than transport vehicles),West Bengal
+WB33,WB,Midnapur (transport vehicles),West Bengal
+WB34,WB,Midnapur (other than transport vehicles),West Bengal
+WB37,WB,Asansol (transport vehicles),West Bengal
+WB38,WB,Asansol (other than transport vehicles),West Bengal
+WB39,WB,Durgapur (transport vehicles),West Bengal
+WB40,WB,Durgapur (other than transport vehicles),West Bengal
+WB41,WB,Burdwan (transport vehicles),West Bengal
+WB42,WB,Burdwan (other than transport vehicles),West Bengal
+WB44,WB,Asansol (other than transport vehicles),West Bengal
+WB51,WB,Nadia (transport vehicles),West Bengal
+WB52,WB,Nadia (other than transport vehicles),West Bengal
+WB53,WB,Birbhum (transport vehicles),West Bengal
+WB54,WB,Birbhum (other than transport vehicles),West Bengal
+WB55,WB,Purulia (transport vehicles),West Bengal
+WB56,WB,Purulia (other than transport vehicles),West Bengal
+WB57,WB,Murshidabad (transport vehicles),West Bengal
+WB58,WB,Murshidabad (other than transport vehicles),West Bengal
+WB59,WB,Raiganj (transport vehicles),West Bengal
+WB60,WB,Raiganj (other than transport vehicles),West Bengal
+WB61,WB,Balurghat (transport vehicles),West Bengal
+WB62,WB,Balurghat (other than transport vehicles),West Bengal
+WB63,WB,Cooch Behar (transport vehicles),West Bengal
+WB64,WB,Cooch Behar (other than transport vehicles),West Bengal
+WB65,WB,Malda (transport vehicles),West Bengal
+WB66,WB,Malda (other than transport vehicles),West Bengal
+WB67,WB,Bankura (transport vehicles),West Bengal
+WB68,WB,Bankura (other than transport vehicles),West Bengal
+WB69,WB,Alipurduar (transport vehicles),West Bengal
+WB70,WB,Alipurduar (other than transport vehicles),West Bengal
+WB71,WB,Jalpaiguri (transport vehicles),West Bengal
+WB72,WB,Jalpaiguri (other than transport vehicles),West Bengal
+WB73,WB,Siliguri (transport vehicles),West Bengal
+WB74,WB,Siliguri (other than transport vehicles),West Bengal
+WB76,WB,Darjeeling (transport vehicles),West Bengal
+WB77,WB,Darjeeling (other than transport vehicles),West Bengal
+WB78,WB,Kalimpong (transport vehicles),West Bengal
+WB79,WB,Kalimpong (other than transport vehicles),West Bengal
