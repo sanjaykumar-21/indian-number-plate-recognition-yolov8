@@ -23,9 +23,8 @@ st.set_page_config(
 )
 
 # --- Paths & Setup ---
-# NEW (Works everywhere)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(BASE_DIR, "yolov8s.pt")  
+MODEL_PATH = os.path.join(BASE_DIR, "yolov8s.pt")
 RTO_CSV_PATH = os.path.join(BASE_DIR, "RTO_cleaned.csv")
 OUTPUT_FILE = "detected_number_plates.txt"
 
@@ -64,7 +63,8 @@ TO_LETTER = {'0': 'O', '1': 'I', '2': 'Z', '5': 'S', '6': 'G', '8': 'B'}
 @st.cache_resource
 def load_models(model_path):
     model = YOLO(model_path)
-    reader = easyocr.Reader(['en'], gpu=torch.cuda.is_available())
+    # detector=False skips the heavy CRAFT model to stay under Streamlit Cloud's 1 GB RAM limit
+    reader = easyocr.Reader(['en'], gpu=torch.cuda.is_available(), detector=False)
     return model, reader
 
 @st.cache_data
@@ -185,7 +185,7 @@ def detect_number_plate(image_rgb, model, reader, rto_lookup, conf_threshold=0.2
             if plate.size == 0:
                 continue
 
-            ocr_results = reader.readtext(plate)
+            ocr_results = reader.recognize(plate)
             raw_text = " ".join([det[1] for det in ocr_results]).strip()
             plate_text = clean_and_validate_plate(raw_text)
 
@@ -242,11 +242,11 @@ def process_video(video_path, model, reader, rto_lookup, conf_threshold=0.25, fr
                 x1, y1, x2, y2 = map(int, box.xyxy[0].tolist())
                 conf = float(box.conf[0])
 
-                # Run slow EasyOCR only every `frame_skip` frames
+                # Run EasyOCR only every `frame_skip` frames
                 if frame_count % frame_skip == 0:
                     plate = frame_rgb[y1:y2, x1:x2]
                     if plate.size > 0:
-                        ocr_results = reader.readtext(plate)
+                        ocr_results = reader.recognize(plate)
                         raw_text = " ".join([det[1] for det in ocr_results]).strip()
                         plate_text = clean_and_validate_plate(raw_text)
                         if plate_text:
@@ -342,7 +342,7 @@ with st.spinner("Loading YOLOv8, EasyOCR, and RTO database..."):
 if rto_lookup:
     st.sidebar.success(f"Loaded {len(rto_lookup)} RTO records.")
 else:
-    st.sidebar.warning("RTO.csv not found. Full state names will still work using built-in codes.")
+    st.sidebar.warning("RTO CSV not found. Full state names will still work using built-in codes.")
 
 # --- Main UI ---
 st.title("Indian Vehicle Number Plate Recognition")
