@@ -23,8 +23,10 @@ st.set_page_config(
 )
 
 # --- Paths & Setup ---
-MODEL_PATH = r"C:\Users\ASUS\Desktop\number_plate_detection\yolov8s.pt"
-RTO_CSV_PATH = r"C:\Users\ASUS\Desktop\number_plate_detection\RTO_cleaned.csv"
+# NEW (Works everywhere)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "yolov8s.pt")  
+RTO_CSV_PATH = os.path.join(BASE_DIR, "RTO_cleaned.csv")
 OUTPUT_FILE = "detected_number_plates.txt"
 
 LOG_HEADER = (
