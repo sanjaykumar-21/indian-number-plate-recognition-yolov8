@@ -217,7 +217,13 @@ def process_video(video_path, model, reader, rto_lookup, conf_threshold=0.25, fr
     total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
 
     output_path = tempfile.NamedTemporaryFile(delete=False, suffix=".mp4").name
-    writer = imageio.get_writer(output_path, fps=fps, codec="libx264", quality=7)
+    writer = imageio.get_writer(
+        output_path,
+        format="FFMPEG",
+        mode="I",
+        fps=fps,
+        codec="libx264"
+    )
 
     progress_bar = st.progress(0)
     live_preview = st.empty()
@@ -275,7 +281,7 @@ def process_video(video_path, model, reader, rto_lookup, conf_threshold=0.25, fr
         cv2.putText(output_frame, f"FPS: {proc_fps}", (15, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
         cv2.putText(output_frame, f"Plates Found: {len(seen_plates)}", (15, 70), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 0), 2)
 
-        writer.append_data(output_frame)
+        writer.append_data(np.asarray(output_frame, dtype=np.uint8))
 
         if frame_count % 5 == 0:
             live_preview.image(

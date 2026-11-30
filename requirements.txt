@@ -2,11 +2,11 @@ streamlit
 ultralytics
 easyocr
 opencv-python-headless
-pillow
 numpy
+pandas
+pillow
 torch
-torchvision
-streamlit-webrtc
-av
 imageio
 imageio-ffmpeg
+streamlit-webrtc
+av
