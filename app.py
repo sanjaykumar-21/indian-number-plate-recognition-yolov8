@@ -4,6 +4,7 @@ import time
 import tempfile
 import threading
 from datetime import datetime
+import requests
 import av
 import cv2
 import imageio
@@ -15,6 +16,7 @@ import streamlit as st
 from PIL import Image
 from ultralytics import YOLO
 from streamlit_webrtc import webrtc_streamer, VideoProcessorBase
+from streamlit_js_eval import get_geolocation
 
 # --- Page Configuration ---
 st.set_page_config(
@@ -32,8 +34,8 @@ OUTPUT_FILE = "detected_number_plates.txt"
 VEHICLE_CLASSES = [2, 3, 5, 7]
 
 LOG_HEADER = (
-    "Serial No | Timestamp | Vehicle Number Plate | State | RTO\n"
-    "--------------------------------------------------------------------------------\n"
+    "Serial No | Timestamp | Vehicle Number Plate | State | RTO | Location\n"
+    "--------------------------------------------------------------------------------------------------\n"
 )
 
 def init_log_file():
@@ -42,6 +44,24 @@ def init_log_file():
             f.write(LOG_HEADER)
 
 init_log_file()
+
+# --- Location Helper ---
+@st.cache_data(show_spinner=False)
+def reverse_geocode(lat, lon):
+    try:
+        url = f"https://nominatim.openstreetmap.org/reverse?format=json&lat={lat}&lon={lon}"
+        headers = {"User-Agent": "IndianANPRStreamlitApp/1.0"}
+        resp = requests.get(url, headers=headers, timeout=5)
+        if resp.status_code == 200:
+            addr = resp.json().get("address", {})
+            city = addr.get("city") or addr.get("town") or addr.get("village") or addr.get("suburb") or ""
+            state = addr.get("state") or ""
+            parts = [p for p in [city, state] if p]
+            if parts:
+                return f"{', '.join(parts)} ({lat:.4f}, {lon:.4f})"
+    except Exception:
+        pass
+    return f"{lat:.4f}, {lon:.4f}"
 
 # --- Indian State & Plate Validation Constants ---
 STATE_NAMES = {
@@ -66,7 +86,6 @@ TO_LETTER = {'0': 'O', '1': 'I', '2': 'Z', '5': 'S', '6': 'G', '8': 'B'}
 @st.cache_resource
 def load_models(model_path):
     model = YOLO(model_path)
-    # Full EasyOCR reader so it can locate the number plate inside the detected vehicle
     reader = easyocr.Reader(['en'], gpu=torch.cuda.is_available())
     return model, reader
 
@@ -163,22 +182,21 @@ def get_next_serial_no():
         lines = [line.strip() for line in f.readlines()[2:] if line.strip()]
     return len(lines) + 1
 
-def save_number_plate(plate_text, rto_lookup):
+def save_number_plate(plate_text, rto_lookup, location="Location Unavailable"):
     details = get_plate_details(plate_text, rto_lookup)
     serial_no = get_next_serial_no()
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    safe_loc = str(location).replace("|", "-")
     with open(OUTPUT_FILE, "a", encoding="utf-8") as f:
         f.write(
             f"{serial_no} | {timestamp} | {details['Vehicle Number Plate']} | "
-            f"{details['State']} | {details['RTO']}\n"
+            f"{details['State']} | {details['RTO']} | {safe_loc}\n"
         )
 
 def extract_plates_from_crop(crop, reader, offset_x=0, offset_y=0):
-    """Run EasyOCR on a cropped region and return list of (plate_text, (x1, y1, x2, y2))."""
     ocr_results = reader.readtext(crop)
     found = []
 
-    # Check each individual text box first (gives tight plate bounding box)
     for bbox, text, _ in ocr_results:
         plate_text = clean_and_validate_plate(text)
         if plate_text:
@@ -186,7 +204,6 @@ def extract_plates_from_crop(crop, reader, offset_x=0, offset_y=0):
             ys = [int(pt[1]) + offset_y for pt in bbox]
             found.append((plate_text, (min(xs), min(ys), max(xs), max(ys))))
 
-    # Fallback for two-line plates: combine all OCR text in the crop
     if not found and ocr_results:
         combined_text = " ".join([det[1] for det in ocr_results]).strip()
         plate_text = clean_and_validate_plate(combined_text)
@@ -197,8 +214,7 @@ def extract_plates_from_crop(crop, reader, offset_x=0, offset_y=0):
 
     return found
 
-def detect_number_plate(image_rgb, model, reader, rto_lookup, conf_threshold=0.25, log_results=True):
-    # Filter to vehicles if using COCO yolov8s.pt; custom single-class models use all classes
+def detect_number_plate(image_rgb, model, reader, rto_lookup, conf_threshold=0.25, log_results=True, location="Location Unavailable"):
     use_classes = VEHICLE_CLASSES if len(model.names) > 10 else None
     results = model.predict(source=image_rgb, conf=conf_threshold, classes=use_classes, verbose=False)
     output_image = image_rgb.copy()
@@ -217,46 +233,29 @@ def detect_number_plate(image_rgb, model, reader, rto_lookup, conf_threshold=0.2
                 if plate_text not in detected_numbers:
                     detected_numbers.append(plate_text)
                     if log_results:
-                        save_number_plate(plate_text, rto_lookup)
+                        save_number_plate(plate_text, rto_lookup, location)
 
                 cv2.rectangle(output_image, (px1, py1), (px2, py2), (0, 255, 0), 3)
                 (tw, th), _ = cv2.getTextSize(plate_text, cv2.FONT_HERSHEY_SIMPLEX, 0.7, 2)
                 cv2.rectangle(output_image, (px1, max(0, py1 - th - 10)), (px1 + tw, py1), (0, 255, 0), -1)
-                cv2.putText(
-                    output_image,
-                    plate_text,
-                    (px1, max(20, py1 - 5)),
-                    cv2.FONT_HERSHEY_SIMPLEX,
-                    0.7,
-                    (0, 0, 0),
-                    2
-                )
+                cv2.putText(output_image, plate_text, (px1, max(20, py1 - 5)), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 0), 2)
 
-    # Fallback: if YOLO missed the vehicle, scan the full image directly
     if not detected_numbers:
         plates_full = extract_plates_from_crop(image_rgb, reader, offset_x=0, offset_y=0)
         for plate_text, (px1, py1, px2, py2) in plates_full:
             if plate_text not in detected_numbers:
                 detected_numbers.append(plate_text)
                 if log_results:
-                    save_number_plate(plate_text, rto_lookup)
+                    save_number_plate(plate_text, rto_lookup, location)
 
             cv2.rectangle(output_image, (px1, py1), (px2, py2), (0, 255, 0), 3)
             (tw, th), _ = cv2.getTextSize(plate_text, cv2.FONT_HERSHEY_SIMPLEX, 0.7, 2)
             cv2.rectangle(output_image, (px1, max(0, py1 - th - 10)), (px1 + tw, py1), (0, 255, 0), -1)
-            cv2.putText(
-                output_image,
-                plate_text,
-                (px1, max(20, py1 - 5)),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.7,
-                (0, 0, 0),
-                2
-            )
+            cv2.putText(output_image, plate_text, (px1, max(20, py1 - 5)), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 0), 2)
 
     return output_image, detected_numbers
 
-def process_video(video_path, model, reader, rto_lookup, conf_threshold=0.25, frame_skip=10):
+def process_video(video_path, model, reader, rto_lookup, conf_threshold=0.25, frame_skip=10, location="Location Unavailable"):
     cap = cv2.VideoCapture(video_path)
     fps = cap.get(cv2.CAP_PROP_FPS) or 25
     total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
@@ -300,21 +299,13 @@ def process_video(video_path, model, reader, rto_lookup, conf_threshold=0.25, fr
                         last_boxes.append((plate_text, coords))
                         if plate_text not in seen_plates:
                             seen_plates.add(plate_text)
-                            save_number_plate(plate_text, rto_lookup)
+                            save_number_plate(plate_text, rto_lookup, location)
 
         for label, (px1, py1, px2, py2) in last_boxes:
             cv2.rectangle(output_frame, (px1, py1), (px2, py2), (0, 255, 0), 3)
             (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.7, 2)
             cv2.rectangle(output_frame, (px1, max(0, py1 - th - 10)), (px1 + tw, py1), (0, 255, 0), -1)
-            cv2.putText(
-                output_frame,
-                label,
-                (px1, max(20, py1 - 5)),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.7,
-                (0, 0, 0),
-                2
-            )
+            cv2.putText(output_frame, label, (px1, max(20, py1 - 5)), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 0), 2)
 
         proc_fps = int(1.0 / max(time.time() - start_time, 1e-5))
         cv2.putText(output_frame, f"FPS: {proc_fps}", (15, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
@@ -323,11 +314,7 @@ def process_video(video_path, model, reader, rto_lookup, conf_threshold=0.25, fr
         writer.append_data(np.asarray(output_frame, dtype=np.uint8))
 
         if frame_count % 5 == 0:
-            live_preview.image(
-                output_frame,
-                caption=f"Processing frame {frame_count}/{total_frames}",
-                use_container_width=True
-            )
+            live_preview.image(output_frame, caption=f"Processing frame {frame_count}/{total_frames}", use_container_width=True)
 
         frame_count += 1
         if total_frames > 0:
@@ -341,11 +328,12 @@ def process_video(video_path, model, reader, rto_lookup, conf_threshold=0.25, fr
 
 # --- Live Webcam Video Processor ---
 class LivePlateProcessor(VideoProcessorBase):
-    def __init__(self, model, reader, rto_lookup, conf_threshold):
+    def __init__(self, model, reader, rto_lookup, conf_threshold, location="Location Unavailable"):
         self.model = model
         self.reader = reader
         self.rto_lookup = rto_lookup
         self.conf_threshold = conf_threshold
+        self.location = location
         self.lock = threading.Lock()
         self.seen_plates = set()
 
@@ -358,23 +346,37 @@ class LivePlateProcessor(VideoProcessorBase):
             self.reader,
             self.rto_lookup,
             self.conf_threshold,
-            log_results=False
+            log_results=False,
+            location=self.location
         )
 
         with self.lock:
             for p in plates:
                 if p not in self.seen_plates:
                     self.seen_plates.add(p)
-                    save_number_plate(p, self.rto_lookup)
+                    save_number_plate(p, self.rto_lookup, self.location)
 
         return av.VideoFrame.from_ndarray(annotated_rgb, format="rgb24")
 
-# --- Sidebar Settings ---
+# --- Sidebar Settings & Current Location ---
 st.sidebar.title("Settings")
 model_path_input = st.sidebar.text_input("YOLOv8 Model Path (best.pt / yolov8s.pt)", value=MODEL_PATH)
 rto_csv_input = st.sidebar.text_input("RTO CSV Path (RTO.csv)", value=RTO_CSV_PATH)
 conf_threshold = st.sidebar.slider("Confidence Threshold", 0.1, 1.0, 0.25, 0.05)
 frame_skip = st.sidebar.slider("OCR Frame Skip (Higher = Faster)", 1, 30, 10, 1)
+
+st.sidebar.subheader("Current Location")
+loc_data = get_geolocation()
+if loc_data and "coords" in loc_data:
+    lat = loc_data["coords"]["latitude"]
+    lon = loc_data["coords"]["longitude"]
+    current_location = reverse_geocode(lat, lon)
+    st.sidebar.success(f"Detected: {current_location}")
+else:
+    current_location = st.sidebar.text_input(
+        "Allow browser location or enter manually:",
+        value="Location Unavailable"
+    )
 
 if not os.path.exists(model_path_input):
     st.error(f"Model file not found at: `{model_path_input}`. Update the path in the sidebar.")
@@ -403,7 +405,9 @@ with tab1:
         image_np = np.array(image)
 
         with st.spinner("Detecting number plate..."):
-            output_img, plates = detect_number_plate(image_np, best_model, reader, rto_lookup, conf_threshold)
+            output_img, plates = detect_number_plate(
+                image_np, best_model, reader, rto_lookup, conf_threshold, location=current_location
+            )
 
         col1, col2 = st.columns(2)
         with col1:
@@ -428,7 +432,7 @@ with tab2:
         if st.button("Process Video"):
             with st.spinner("Processing video frames..."):
                 out_vid_path, detected_plates = process_video(
-                    tfile.name, best_model, reader, rto_lookup, conf_threshold, frame_skip
+                    tfile.name, best_model, reader, rto_lookup, conf_threshold, frame_skip, location=current_location
                 )
 
             st.success("Video processing completed!")
@@ -450,17 +454,15 @@ with tab2:
 
 # Tab 3: Live Camera (Live Video + Photo Capture)
 with tab3:
-    cam_mode = st.radio(
-        "Select Camera Mode",
-        ["Live Video Stream", "Capture Photo"],
-        horizontal=True
-    )
+    cam_mode = st.radio("Select Camera Mode", ["Live Video Stream", "Capture Photo"], horizontal=True)
 
     if cam_mode == "Live Video Stream":
-        st.info("Click **START** to begin real-time detection. Valid plates with State & RTO are saved automatically.")
+        st.info("Click **START** to begin real-time detection. Valid plates with State, RTO & Location are saved automatically.")
         ctx = webrtc_streamer(
             key="live-plate-detection",
-            video_processor_factory=lambda: LivePlateProcessor(best_model, reader, rto_lookup, conf_threshold),
+            video_processor_factory=lambda: LivePlateProcessor(
+                best_model, reader, rto_lookup, conf_threshold, location=current_location
+            ),
             media_stream_constraints={"video": True, "audio": False},
             async_processing=True
         )
@@ -474,7 +476,6 @@ with tab3:
                     st.dataframe(pd.DataFrame(details), use_container_width=True, hide_index=True)
                 else:
                     st.info("No valid Indian plates detected yet.")
-
     else:
         camera_img = st.camera_input("Capture a vehicle photo")
         if camera_img is not None:
@@ -482,7 +483,9 @@ with tab3:
             image_np = np.array(image)
 
             with st.spinner("Detecting number plate..."):
-                output_img, plates = detect_number_plate(image_np, best_model, reader, rto_lookup, conf_threshold)
+                output_img, plates = detect_number_plate(
+                    image_np, best_model, reader, rto_lookup, conf_threshold, location=current_location
+                )
 
             st.image(output_img, caption="Detection Result", use_container_width=True)
             if plates:
@@ -507,14 +510,15 @@ with tab4:
         lines = log_content.splitlines()
         rows = []
         for line in lines[2:]:
-            parts = [p.strip() for p in line.split("|", 4)]
-            if len(parts) == 5:
+            parts = [p.strip() for p in line.split("|", 5)]
+            if len(parts) >= 5:
                 rows.append({
                     "Serial No": parts[0],
                     "Timestamp": parts[1],
                     "Vehicle Number Plate": parts[2],
                     "State": parts[3],
-                    "RTO": parts[4]
+                    "RTO": parts[4],
+                    "Location": parts[5] if len(parts) == 6 else "N/A"
                 })
 
         if rows:
