@@ -28,6 +28,9 @@ MODEL_PATH = os.path.join(BASE_DIR, "yolov8s.pt")
 RTO_CSV_PATH = os.path.join(BASE_DIR, "RTO_cleaned.csv")
 OUTPUT_FILE = "detected_number_plates.txt"
 
+# COCO vehicle class IDs: 2=car, 3=motorcycle, 5=bus, 7=truck
+VEHICLE_CLASSES = [2, 3, 5, 7]
+
 LOG_HEADER = (
     "Serial No | Timestamp | Vehicle Number Plate | State | RTO\n"
     "--------------------------------------------------------------------------------\n"
@@ -63,8 +66,8 @@ TO_LETTER = {'0': 'O', '1': 'I', '2': 'Z', '5': 'S', '6': 'G', '8': 'B'}
 @st.cache_resource
 def load_models(model_path):
     model = YOLO(model_path)
-    # detector=False skips the heavy CRAFT model to stay under Streamlit Cloud's 1 GB RAM limit
-    reader = easyocr.Reader(['en'], gpu=torch.cuda.is_available(), detector=False)
+    # Full EasyOCR reader so it can locate the number plate inside the detected vehicle
+    reader = easyocr.Reader(['en'], gpu=torch.cuda.is_available())
     return model, reader
 
 @st.cache_data
@@ -75,7 +78,6 @@ def load_rto_data(csv_path):
     df = pd.read_csv(csv_path)
     cols = {c.strip().lower(): c for c in df.columns}
 
-    # Auto-detect column names
     code_col = next((cols[k] for k in cols if "code" in k or "reg" in k), df.columns[0])
     state_col = next((cols[k] for k in cols if "state" in k), None)
     rto_col = next((cols[k] for k in cols if any(w in k for w in ["rto", "office", "district", "location", "city", "place"])), df.columns[-1])
@@ -86,7 +88,6 @@ def load_rto_data(csv_path):
         if not code:
             continue
 
-        # Always resolve to full state name
         raw_state = str(row[state_col]).strip() if state_col and pd.notna(row[state_col]) else ""
         if raw_state.upper() in STATE_NAMES:
             state_val = STATE_NAMES[raw_state.upper()]
@@ -116,7 +117,7 @@ def clean_and_validate_plate(raw_text):
         if yy.isdigit() and nums.isdigit() and suffix.isalpha():
             return f"{yy} BH {nums} {suffix}"
 
-    # 2. Standard Indian Plate (e.g., TS 08 PC 1234)
+    # 2. Standard Indian Plate (e.g., TS 08 FW 3544)
     std_match = re.search(r'([A-Z0-9]{2})([A-Z0-9]{2})([A-Z0-9]{1,2})([A-Z0-9]{4})', text)
     if std_match:
         state = ''.join(TO_LETTER.get(c, c) for c in std_match.group(1))
@@ -172,40 +173,84 @@ def save_number_plate(plate_text, rto_lookup):
             f"{details['State']} | {details['RTO']}\n"
         )
 
+def extract_plates_from_crop(crop, reader, offset_x=0, offset_y=0):
+    """Run EasyOCR on a cropped region and return list of (plate_text, (x1, y1, x2, y2))."""
+    ocr_results = reader.readtext(crop)
+    found = []
+
+    # Check each individual text box first (gives tight plate bounding box)
+    for bbox, text, _ in ocr_results:
+        plate_text = clean_and_validate_plate(text)
+        if plate_text:
+            xs = [int(pt[0]) + offset_x for pt in bbox]
+            ys = [int(pt[1]) + offset_y for pt in bbox]
+            found.append((plate_text, (min(xs), min(ys), max(xs), max(ys))))
+
+    # Fallback for two-line plates: combine all OCR text in the crop
+    if not found and ocr_results:
+        combined_text = " ".join([det[1] for det in ocr_results]).strip()
+        plate_text = clean_and_validate_plate(combined_text)
+        if plate_text:
+            all_xs = [int(pt[0]) + offset_x for det in ocr_results for pt in det[0]]
+            all_ys = [int(pt[1]) + offset_y for det in ocr_results for pt in det[0]]
+            found.append((plate_text, (min(all_xs), min(all_ys), max(all_xs), max(all_ys))))
+
+    return found
+
 def detect_number_plate(image_rgb, model, reader, rto_lookup, conf_threshold=0.25, log_results=True):
-    results = model.predict(source=image_rgb, conf=conf_threshold, verbose=False)
+    # Filter to vehicles if using COCO yolov8s.pt; custom single-class models use all classes
+    use_classes = VEHICLE_CLASSES if len(model.names) > 10 else None
+    results = model.predict(source=image_rgb, conf=conf_threshold, classes=use_classes, verbose=False)
     output_image = image_rgb.copy()
     detected_numbers = []
 
     for result in results:
         for box in result.boxes:
             x1, y1, x2, y2 = map(int, box.xyxy[0].tolist())
-            plate = image_rgb[y1:y2, x1:x2]
-
-            if plate.size == 0:
+            crop = image_rgb[y1:y2, x1:x2]
+            if crop.size == 0:
                 continue
 
-            ocr_results = reader.recognize(plate)
-            raw_text = " ".join([det[1] for det in ocr_results]).strip()
-            plate_text = clean_and_validate_plate(raw_text)
+            plates_in_crop = extract_plates_from_crop(crop, reader, offset_x=x1, offset_y=y1)
 
-            if plate_text:
+            for plate_text, (px1, py1, px2, py2) in plates_in_crop:
                 if plate_text not in detected_numbers:
                     detected_numbers.append(plate_text)
                     if log_results:
                         save_number_plate(plate_text, rto_lookup)
 
-            label = plate_text if plate_text else "Unverified Plate"
-            color = (0, 255, 0) if plate_text else (255, 165, 0)
+                cv2.rectangle(output_image, (px1, py1), (px2, py2), (0, 255, 0), 3)
+                (tw, th), _ = cv2.getTextSize(plate_text, cv2.FONT_HERSHEY_SIMPLEX, 0.7, 2)
+                cv2.rectangle(output_image, (px1, max(0, py1 - th - 10)), (px1 + tw, py1), (0, 255, 0), -1)
+                cv2.putText(
+                    output_image,
+                    plate_text,
+                    (px1, max(20, py1 - 5)),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.7,
+                    (0, 0, 0),
+                    2
+                )
 
-            cv2.rectangle(output_image, (x1, y1), (x2, y2), color, 3)
+    # Fallback: if YOLO missed the vehicle, scan the full image directly
+    if not detected_numbers:
+        plates_full = extract_plates_from_crop(image_rgb, reader, offset_x=0, offset_y=0)
+        for plate_text, (px1, py1, px2, py2) in plates_full:
+            if plate_text not in detected_numbers:
+                detected_numbers.append(plate_text)
+                if log_results:
+                    save_number_plate(plate_text, rto_lookup)
+
+            cv2.rectangle(output_image, (px1, py1), (px2, py2), (0, 255, 0), 3)
+            (tw, th), _ = cv2.getTextSize(plate_text, cv2.FONT_HERSHEY_SIMPLEX, 0.7, 2)
+            cv2.rectangle(output_image, (px1, max(0, py1 - th - 10)), (px1 + tw, py1), (0, 255, 0), -1)
             cv2.putText(
                 output_image,
-                label,
-                (x1, max(25, y1 - 10)),
+                plate_text,
+                (px1, max(20, py1 - 5)),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.7,
-                color,
+                (0, 0, 0),
                 2
             )
 
@@ -217,13 +262,20 @@ def process_video(video_path, model, reader, rto_lookup, conf_threshold=0.25, fr
     total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
 
     output_path = tempfile.NamedTemporaryFile(delete=False, suffix=".mp4").name
-    writer = imageio.get_writer(output_path, fps=fps, codec="libx264", quality=7)
+    writer = imageio.get_writer(
+        output_path,
+        format="FFMPEG",
+        mode="I",
+        fps=fps,
+        codec="libx264"
+    )
 
     progress_bar = st.progress(0)
     live_preview = st.empty()
     seen_plates = set()
-    last_label = "Number Plate"
+    last_boxes = []
     frame_count = 0
+    use_classes = VEHICLE_CLASSES if len(model.names) > 10 else None
 
     while cap.isOpened():
         start_time = time.time()
@@ -234,48 +286,41 @@ def process_video(video_path, model, reader, rto_lookup, conf_threshold=0.25, fr
         frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         output_frame = frame_rgb.copy()
 
-        # Run YOLO on EVERY frame so boxes stay smooth and visible
-        results = model.predict(source=frame_rgb, conf=conf_threshold, verbose=False)
+        if frame_count % frame_skip == 0:
+            last_boxes = []
+            results = model.predict(source=frame_rgb, conf=conf_threshold, classes=use_classes, verbose=False)
+            for result in results:
+                for box in result.boxes:
+                    x1, y1, x2, y2 = map(int, box.xyxy[0].tolist())
+                    crop = frame_rgb[y1:y2, x1:x2]
+                    if crop.size == 0:
+                        continue
+                    plates_in_crop = extract_plates_from_crop(crop, reader, offset_x=x1, offset_y=y1)
+                    for plate_text, coords in plates_in_crop:
+                        last_boxes.append((plate_text, coords))
+                        if plate_text not in seen_plates:
+                            seen_plates.add(plate_text)
+                            save_number_plate(plate_text, rto_lookup)
 
-        for result in results:
-            for box in result.boxes:
-                x1, y1, x2, y2 = map(int, box.xyxy[0].tolist())
-                conf = float(box.conf[0])
+        for label, (px1, py1, px2, py2) in last_boxes:
+            cv2.rectangle(output_frame, (px1, py1), (px2, py2), (0, 255, 0), 3)
+            (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.7, 2)
+            cv2.rectangle(output_frame, (px1, max(0, py1 - th - 10)), (px1 + tw, py1), (0, 255, 0), -1)
+            cv2.putText(
+                output_frame,
+                label,
+                (px1, max(20, py1 - 5)),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.7,
+                (0, 0, 0),
+                2
+            )
 
-                # Run EasyOCR only every `frame_skip` frames
-                if frame_count % frame_skip == 0:
-                    plate = frame_rgb[y1:y2, x1:x2]
-                    if plate.size > 0:
-                        ocr_results = reader.recognize(plate)
-                        raw_text = " ".join([det[1] for det in ocr_results]).strip()
-                        plate_text = clean_and_validate_plate(raw_text)
-                        if plate_text:
-                            last_label = plate_text
-                            if plate_text not in seen_plates:
-                                seen_plates.add(plate_text)
-                                save_number_plate(plate_text, rto_lookup)
-
-                label = f"{last_label} {conf:.2f}"
-                cv2.rectangle(output_frame, (x1, y1), (x2, y2), (0, 255, 0), 3)
-
-                (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.7, 2)
-                cv2.rectangle(output_frame, (x1, max(0, y1 - th - 10)), (x1 + tw, y1), (0, 255, 0), -1)
-                cv2.putText(
-                    output_frame,
-                    label,
-                    (x1, max(20, y1 - 5)),
-                    cv2.FONT_HERSHEY_SIMPLEX,
-                    0.7,
-                    (0, 0, 0),
-                    2
-                )
-
-        # Top-left FPS & detected plate counter
         proc_fps = int(1.0 / max(time.time() - start_time, 1e-5))
         cv2.putText(output_frame, f"FPS: {proc_fps}", (15, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
         cv2.putText(output_frame, f"Plates Found: {len(seen_plates)}", (15, 70), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 0), 2)
 
-        writer.append_data(output_frame)
+        writer.append_data(np.asarray(output_frame, dtype=np.uint8))
 
         if frame_count % 5 == 0:
             live_preview.image(
@@ -326,7 +371,7 @@ class LivePlateProcessor(VideoProcessorBase):
 
 # --- Sidebar Settings ---
 st.sidebar.title("Settings")
-model_path_input = st.sidebar.text_input("YOLOv8 Model Path (best.pt)", value=MODEL_PATH)
+model_path_input = st.sidebar.text_input("YOLOv8 Model Path (best.pt / yolov8s.pt)", value=MODEL_PATH)
 rto_csv_input = st.sidebar.text_input("RTO CSV Path (RTO.csv)", value=RTO_CSV_PATH)
 conf_threshold = st.sidebar.slider("Confidence Threshold", 0.1, 1.0, 0.25, 0.05)
 frame_skip = st.sidebar.slider("OCR Frame Skip (Higher = Faster)", 1, 30, 10, 1)
@@ -461,7 +506,7 @@ with tab4:
 
         lines = log_content.splitlines()
         rows = []
-        for line in lines[2:]:  # Skip header and divider lines
+        for line in lines[2:]:
             parts = [p.strip() for p in line.split("|", 4)]
             if len(parts) == 5:
                 rows.append({
