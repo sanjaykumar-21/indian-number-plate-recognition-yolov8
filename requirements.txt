@@ -8,3 +8,5 @@ torch
 torchvision
 streamlit-webrtc
 av
+imageio
+imageio-ffmpeg
